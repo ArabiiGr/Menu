@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مطعم القلعة | المنيو</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#14100d;--card:#221b16;--line:#3a2e24;--gold:#e0a84a;--text:#f6eee3;--muted:#b3a393}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--text);padding-bottom:96px}
+  .wrap{max-width:640px;margin:auto;padding:0 16px}
+  header{text-align:center;padding:32px 16px 20px;background:linear-gradient(180deg,#3a2715,var(--bg))}
+  header .logo{font-size:52px}
+  header h1{font-size:30px;color:var(--gold)}
+  header p{color:var(--muted);font-size:14px}
+  .bar{position:sticky;top:0;background:var(--bg);z-index:5;padding:10px 0;border-bottom:1px solid var(--line)}
+  input,textarea{width:100%;font:inherit;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  nav{display:flex;gap:8px;overflow-x:auto;padding-top:10px;scrollbar-width:none}
+  nav a{white-space:nowrap;text-decoration:none;color:var(--text);border:1px solid var(--line);border-radius:99px;padding:6px 16px;font-size:14px}
+  nav a.on{background:var(--gold);border-color:var(--gold);color:#1b1208;font-weight:800}
+  section{scroll-margin-top:125px;padding-top:22px}
+  h2{font-size:20px;color:var(--gold);margin-bottom:12px}
+  .item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
+  .pic{font-size:34px;width:64px;height:64px;flex:none;display:grid;place-items:center;background:#2e241c;border-radius:12px}
+  .info{flex:1;min-width:0}
+  .info h3{font-size:16px}
+  .info p{font-size:12.5px;color:var(--muted);line-height:1.6}
+  .price{color:var(--gold);font-weight:800;font-size:15px}
+  .qty{display:flex;align-items:center;gap:8px;flex:none}
+  button{font:inherit;cursor:pointer;border:0;border-radius:10px;background:var(--gold);color:#1b1208;font-weight:800}
+  .qty button{width:34px;height:34px;font-size:18px}
+  .qty .minus{background:#3a2e24;color:var(--text)}
+  .qty span{min-width:16px;text-align:center;font-weight:800}
+  #empty{text-align:center;color:var(--muted);padding:40px 0}
+  #cartBtn{position:fixed;bottom:16px;left:16px;right:16px;max-width:608px;margin:auto;padding:15px;font-size:16px;box-shadow:0 8px 24px #000a;z-index:6}
+  dialog{width:min(560px,94vw);max-height:88vh;margin:auto;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:20px;padding:20px}
+  dialog::backdrop{background:#000a}
+  .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .total{font-size:18px;font-weight:800;color:var(--gold);border:0}
+  dialog input,dialog textarea{background:var(--bg);margin-top:10px}
+  .actions{display:flex;gap:10px;margin-top:14px}
+  .actions button{flex:1;padding:12px}
+  #send{background:#25d366;flex:2}
+  .close{background:#3a2e24;color:var(--text)}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🏰</div>
+  <h1>مطعم القلعة</h1>
+  <p>أكل بيتي على أصوله · يوميًا من 12 ظهرًا لـ 12 بالليل</p>
+</header>
+
+<div class="bar"><div class="wrap">
+  <input id="search" type="search" placeholder="🔍 دوّر على صنف...">
+  <nav id="nav"></nav>
+</div></div>
+
+<main class="wrap">
+  <div id="menu"></div>
+  <p id="empty" hidden>مفيش صنف بالاسم ده</p>
+</main>
+
+<button id="cartBtn" hidden></button>
+
+<dialog id="cart">
+  <h2>🛒 طلبك</h2>
+  <div id="lines"></div>
+  <input id="table" placeholder="رقم الترابيزة أو العنوان">
+  <textarea id="note" rows="2" placeholder="ملاحظات (اختياري)"></textarea>
+  <div class="actions">
+    <button id="send">إرسال على واتساب</button>
+    <button class="close" id="close">رجوع</button>
+  </div>
+</dialog>
+
+<script>
+// ===== عدّل هنا =====
+const WHATSAPP = "201003612895"; // رقم المطعم بكود الدولة من غير + (مثال: 20XXXXXXXXXX)
+const CURRENCY = "ج.م";
+const MENU = [
+  {cat:"مشويات", items:[
+    ["🍢","كباب وكفتة","نص كيلو مشكل مع عيش وسلطة وطحينة",320],
+    ["🍗","نص فرخة مشوية","متبلة ومشوية على الفحم مع أرز",180],
+    ["🥩","ريش ضاني","ريش متبلة مع خضار مشوي",390]]},
+  {cat:"طواجن", items:[
+    ["🍲","طاجن بامية باللحمة","بامية بلدي ولحمة بتلو في الفرن",190],
+    ["🥘","طاجن ورقة لحمة","لحمة وبصل وفلفل وطماطم",210],
+    ["🍝","طاجن مكرونة بالسجق","مكرونة بالصلصة والموتزاريلا",110]]},
+  {cat:"سندوتشات", items:[
+    ["🥙","شاورما لحمة","عيش سوري وطحينة ومخلل",95],
+    ["🌯","شاورما فراخ","عيش سوري وتومية ومخلل",80],
+    ["🍔","برجر القلعة","لحمة بلدي وجبنة شيدر وصوص خاص",130]]},
+  {cat:"سلطات ومقبلات", items:[
+    ["🥗","سلطة خضرا","خضار طازة بالليمون وزيت الزيتون",35],
+    ["🫓","طحينة","طبق طحينة بالكمون",25],
+    ["🍟","بطاطس","بطاطس محمرة مقرمشة",45]]},
+  {cat:"مشروبات وحلو", items:[
+    ["🥭","عصير مانجو","فريش",55],
+    ["🍋","ليمون بالنعناع","ساقع ومنعش",40],
+    ["🍮","أم علي","سخنة بالمكسرات",70]]}
+];
+// ====================
+
+const $ = id => document.getElementById(id);
+const all = MENU.flatMap(c => c.items);
+const qty = all.map(() => 0);
+let n = 0;
+
+$("nav").innerHTML = MENU.map((c,i) => `<a href="#c${i}">${c.cat}</a>`).join("");
+$("menu").innerHTML = MENU.map((c,i) => `<section id="c${i}"><h2>${c.cat}</h2>${c.items.map(([pic,name,desc,price]) => {
+  const id = n++;
+  return `<div class="item" data-name="${name} ${desc}">
+    <div class="pic">${pic}</div>
+    <div class="info"><h3>${name}</h3><p>${desc}</p><div class="price">${price} ${CURRENCY}</div></div>
+    <div class="qty" data-id="${id}">
+      <button class="minus" data-d="-1" aria-label="نقص ${name}" hidden>−</button><span hidden></span>
+      <button data-d="1" aria-label="ضيف ${name}">+</button>
+    </div></div>`;
+}).join("")}</section>`).join("");
+
+const picked = () => all.map((it,i) => ({name:it[1], price:it[3], q:qty[i]})).filter(x => x.q);
+const total = () => picked().reduce((s,x) => s + x.q * x.price, 0);
+
+function refresh(){
+  document.querySelectorAll(".qty").forEach(el => {
+    const q = qty[el.dataset.id];
+    el.querySelector("span").textContent = q;
+    el.querySelector("span").hidden = el.querySelector(".minus").hidden = !q;
+  });
+  const count = qty.reduce((a,b) => a + b, 0);
+  $("cartBtn").hidden = !count;
+  $("cartBtn").textContent = `عرض الطلب (${count}) — ${total()} ${CURRENCY}`;
+}
+
+$("menu").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if(!b) return;
+  const id = b.parentElement.dataset.id;
+  qty[id] = Math.max(0, qty[id] + Number(b.dataset.d));
+  refresh();
+});
+
+// بحث مع تجاهل اختلاف الهمزات والتاء المربوطة
+const norm = s => s.replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").trim();
+$("search").addEventListener("input", e => {
+  const t = norm(e.target.value);
+  let found = 0;
+  document.querySelectorAll("section").forEach(sec => {
+    let shown = 0;
+    sec.querySelectorAll(".item").forEach(it => {
+      it.hidden = !norm(it.dataset.name).includes(t);
+      if(!it.hidden) shown++;
+    });
+    sec.hidden = !shown;
+    found += shown;
+  });
+  $("empty").hidden = !!found;
+});
+
+// تمييز القسم الحالي
+const links = [...$("nav").children];
+function spy(){
+  let cur = 0;
+  document.querySelectorAll("section").forEach((s,i) => { if(s.getBoundingClientRect().top <= 150) cur = i; });
+  if(innerHeight + scrollY >= document.body.scrollHeight - 4) cur = MENU.length - 1;
+  links.forEach((a,i) => a.classList.toggle("on", i === cur));
+  const a = links[cur], nav = $("nav");
+  const off = a.getBoundingClientRect(), box = nav.getBoundingClientRect();
+  if(off.left < box.left || off.right > box.right) nav.scrollBy({left: off.left - box.left - (box.width - off.width)/2});
+}
+addEventListener("scroll", spy, {passive:true});
+
+$("cartBtn").onclick = () => {
+  $("lines").innerHTML = picked().map(x => `<div class="row"><span>${x.q} × ${x.name}</span><span>${x.q * x.price} ${CURRENCY}</span></div>`).join("")
+    + `<div class="row total"><span>الإجمالي</span><span>${total()} ${CURRENCY}</span></div>`;
+  $("cart").showModal();
+};
+$("close").onclick = () => $("cart").close();
+$("send").onclick = () => {
+  const msg = ["طلب جديد - مطعم القلعة", ...picked().map(x => `• ${x.q} × ${x.name} = ${x.q * x.price} ${CURRENCY}`),
+    `الإجمالي: ${total()} ${CURRENCY}`,
+    $("table").value && `الترابيزة/العنوان: ${$("table").value}`,
+    $("note").value && `ملاحظات: ${$("note").value}`].filter(Boolean).join("\n");
+  open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+};
+spy();
+</script>
+</body>
+</html>
