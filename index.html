@@ -3,191 +3,605 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مطعم القلعة | المنيو</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#c40808">
+<title>Castle Cafe &amp; Restaurant | المنيو</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#14100d;--card:#221b16;--line:#3a2e24;--gold:#e0a84a;--text:#f6eee3;--muted:#b3a393}
+  :root{--bg:#f8f6f3;--card:#fff;--soft:#fff;--line:#ecdfc3;--main:#c40808;--dark:#a00303;--accent:#9c7012;--gold:#d4a12a;--text:#24191a;--muted:#75686a;--shadow:0 7px 22px #6e000014}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--text);padding-bottom:96px}
-  .wrap{max-width:640px;margin:auto;padding:0 16px}
-  header{text-align:center;padding:32px 16px 20px;background:linear-gradient(180deg,#3a2715,var(--bg))}
-  header .logo{font-size:52px}
-  header h1{font-size:30px;color:var(--gold)}
-  header p{color:var(--muted);font-size:14px}
-  .bar{position:sticky;top:0;background:var(--bg);z-index:5;padding:10px 0;border-bottom:1px solid var(--line)}
-  input,textarea{width:100%;font:inherit;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-  nav{display:flex;gap:8px;overflow-x:auto;padding-top:10px;scrollbar-width:none}
-  nav a{white-space:nowrap;text-decoration:none;color:var(--text);border:1px solid var(--line);border-radius:99px;padding:6px 16px;font-size:14px}
-  nav a.on{background:var(--gold);border-color:var(--gold);color:#1b1208;font-weight:800}
-  section{scroll-margin-top:125px;padding-top:22px}
-  h2{font-size:20px;color:var(--gold);margin-bottom:12px}
-  .item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
-  .pic{font-size:34px;width:64px;height:64px;flex:none;display:grid;place-items:center;background:#2e241c;border-radius:12px}
-  .info{flex:1;min-width:0}
-  .info h3{font-size:16px}
-  .info p{font-size:12.5px;color:var(--muted);line-height:1.6}
-  .price{color:var(--gold);font-weight:800;font-size:15px}
-  .qty{display:flex;align-items:center;gap:8px;flex:none}
-  button{font:inherit;cursor:pointer;border:0;border-radius:10px;background:var(--gold);color:#1b1208;font-weight:800}
-  .qty button{width:34px;height:34px;font-size:18px}
-  .qty .minus{background:#3a2e24;color:var(--text)}
-  .qty span{min-width:16px;text-align:center;font-weight:800}
+  body{font-family:Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--text);padding-bottom:100px}
+  body.lock{overflow:hidden}
+  .wrap{max-width:640px;margin:auto;padding:0 12px}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer;border:0;background:none}
+
+  header{text-align:center;color:#fff;background:var(--main);border-bottom:5px solid var(--gold);padding-bottom:20px}
+  .cover{display:block;width:100%;max-width:640px;height:auto;margin:auto}
+  header p{font-size:15px;font-weight:700}
+  header p.slogan{color:#ffd66b}
+  .links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px;padding:0 16px}
+  .links a{display:flex;align-items:center;gap:6px;color:var(--dark);text-decoration:none;font-weight:800;font-size:14px;padding:9px 24px;border-radius:99px;background:#fff;border:2px solid var(--gold)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+  .bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:2px solid var(--gold);box-shadow:var(--shadow)}
+  .bar .wrap{display:flex;align-items:center;gap:4px}
+  .arrow{font-size:26px;color:var(--accent);padding:0 4px;line-height:1;direction:ltr}
+  nav{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0}
+  nav a{white-space:nowrap;text-decoration:none;color:var(--main);font-weight:700;font-size:14px;padding:8px 16px;border-radius:99px}
+  nav a.on{background:var(--main);color:#fff}
+
+  .search{margin-top:16px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);outline-color:var(--accent)}
+
+  section{scroll-margin-top:70px;padding-top:24px}
+  h2{display:flex;align-items:center;gap:12px;color:var(--main);font-size:22px;font-weight:800;border-inline-start:5px solid var(--gold);padding-inline-start:12px;margin-bottom:14px}
+  h2::after{content:"";width:44px;height:4px;border-radius:4px;background:var(--gold)}
+
+  .card{display:flex;gap:12px;background:var(--card);border-radius:16px;padding:10px;margin-bottom:12px;border:1px solid var(--line);box-shadow:var(--shadow);cursor:pointer}
+  .photo{position:relative;flex:none;width:108px;min-height:116px}
+  .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px;background:#140d0a}
+  .order{position:absolute;bottom:-4px;inset-inline-start:-4px;white-space:nowrap;background:var(--main);color:#fff;font-size:12px;font-weight:800;border-radius:99px;padding:4px 11px;border:2px solid var(--gold);box-shadow:0 4px 12px #0003}
+  .info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px}
+  h3{font-size:17px;font-weight:800;color:var(--main)}
+  .desc{font-size:12.5px;color:var(--muted);line-height:1.6}
+  .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px}
+  .box{display:flex;justify-content:space-between;align-items:center;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:5px 8px;font-size:12px;font-weight:700}
+  .box span{white-space:nowrap}
+  .box b{color:var(--accent);font-size:15px;white-space:nowrap}
+  .box.solo{justify-self:start;min-width:100px;justify-content:center}
   #empty{text-align:center;color:var(--muted);padding:40px 0}
-  #cartBtn{position:fixed;bottom:16px;left:16px;right:16px;max-width:608px;margin:auto;padding:15px;font-size:16px;box-shadow:0 8px 24px #000a;z-index:6}
-  dialog{width:min(560px,94vw);max-height:88vh;margin:auto;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:20px;padding:20px}
-  dialog::backdrop{background:#000a}
-  .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
-  .total{font-size:18px;font-weight:800;color:var(--gold);border:0}
-  dialog input,dialog textarea{background:var(--bg);margin-top:10px}
-  .actions{display:flex;gap:10px;margin-top:14px}
-  .actions button{flex:1;padding:12px}
-  #send{background:#25d366;flex:2}
-  .close{background:#3a2e24;color:var(--text)}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px 0;line-height:2}
+
+  .fab{position:fixed;bottom:16px;left:12px;right:12px;max-width:616px;margin:auto;z-index:6;display:flex;justify-content:space-between;background:var(--main);color:#fff;font-weight:800;padding:14px 20px;border:2px solid var(--gold);border-radius:16px;box-shadow:0 10px 26px #0004}
+  .toast{position:fixed;bottom:88px;left:0;right:0;width:max-content;margin:auto;background:var(--gold);color:#24191a;font-weight:700;font-size:14px;padding:8px 20px;border-radius:99px;z-index:7;pointer-events:none}
+
+  dialog{position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:640px;max-height:90dvh;border:0;border-radius:24px 24px 0 0;background:var(--card);color:var(--text);padding:0 18px 18px;overflow-y:auto}
+  dialog::backdrop{background:#0009}
+  .top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);padding:16px 0 10px;border-bottom:1px solid var(--line)}
+  .top h2{margin:0;border:0;padding:0}
+  .top h2::after{display:none}
+  .x{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--line);font-size:22px}
+  .group{padding:14px 0;border-bottom:1px solid var(--line)}
+  .group h4{color:var(--main);margin-bottom:8px;font-size:16px}
+  .choice{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px;cursor:pointer}
+  .choice span{flex:1}
+  .choice b{color:var(--accent)}
+  .choice input{width:18px;height:18px;accent-color:var(--main)}
+  .choice:has(:checked){border-color:var(--main);background:#c408080a}
+  .step{display:flex;align-items:center;gap:10px}
+  .step button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);font-weight:800;font-size:18px}
+  .step output{min-width:20px;text-align:center;font-weight:800}
+  .qtyrow{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+  .primary{width:100%;background:var(--main);color:#fff;font-weight:800;font-size:16px;padding:14px;border-radius:14px}
+  .line{padding:12px 0;border-bottom:1px solid var(--line)}
+  .line .head{display:flex;justify-content:space-between;gap:10px;font-weight:800;color:var(--main)}
+  .line .head b{color:var(--accent);white-space:nowrap}
+  .line small{display:block;color:var(--muted);line-height:1.7}
+  .line .foot{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+  .del{color:#c0262d;font-size:13px}
+  .total{display:flex;justify-content:space-between;font-size:20px;font-weight:800;color:var(--accent);padding:14px 0}
+  form input,form select,form textarea{width:100%;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;outline-color:var(--accent)}
+  .pick{width:100%;display:flex;justify-content:space-between;gap:10px;text-align:start;background:#fff;border:2px dashed var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-weight:700;color:var(--main)}
+  .pick b{color:var(--accent);white-space:nowrap}
+  .warn{color:var(--main);font-size:13px;font-weight:700;margin:-4px 0 10px}
+  .fees{padding-top:12px;font-weight:700;color:var(--muted)}
+  .fees div{display:flex;justify-content:space-between;padding:2px 0}
+  #areas{height:85dvh}
+  #areas .search{margin:12px 0}
+  .area{width:100%;display:flex;justify-content:space-between;gap:10px;text-align:start;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;font-weight:700}
+  .area b{color:var(--accent);white-space:nowrap}
+  .area.on{border-color:var(--main);background:#c408080a}
   [hidden]{display:none!important}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">🏰</div>
-  <h1>مطعم القلعة</h1>
-  <p>أكل بيتي على أصوله · يوميًا من 12 ظهرًا لـ 12 بالليل</p>
+  <img class="cover" src="img/cover.jpg" alt="Castle" width="900" height="570">
+  <h1 class="sr">CASTLE</h1>
+  <p>كافيه ومطعم</p>
+  <p class="slogan" dir="ltr">Good Food , Good Taste , Good Mood</p>
+  <div class="links" id="links"></div>
 </header>
 
 <div class="bar"><div class="wrap">
-  <input id="search" type="search" placeholder="🔍 دوّر على صنف...">
+  <button class="arrow" data-s="1" aria-label="الأقسام السابقة">›</button>
   <nav id="nav"></nav>
+  <button class="arrow" data-s="-1" aria-label="الأقسام التالية">‹</button>
 </div></div>
 
 <main class="wrap">
+  <input class="search" id="search" type="search" placeholder="🔍 ابحث عن صنف أو وصف...">
   <div id="menu"></div>
   <p id="empty" hidden>مفيش صنف بالاسم ده</p>
 </main>
 
-<button id="cartBtn" hidden></button>
+<footer>الصور للتوضيح<br>تابعونا على فيسبوك وإنستجرام وتيك توك<br><bdi>CastleCafeRestaurant</bdi></footer>
+
+<button class="fab" id="fab" hidden></button>
+<div class="toast" id="toast" role="status" hidden>✓ تمت الإضافة للطلب</div>
+
+<dialog id="item">
+  <div class="top"><div><h2 id="iName"></h2><p class="desc" id="iDesc"></p></div><button class="x" data-close aria-label="إغلاق">×</button></div>
+  <div id="iBody"></div>
+  <div class="qtyrow"><b>الكمية</b><div class="step"><button data-q="-1" aria-label="نقص">−</button><output id="iQty">1</output><button data-q="1" aria-label="زود">+</button></div></div>
+  <button class="primary" id="add"></button>
+</dialog>
 
 <dialog id="cart">
-  <h2>🛒 طلبك</h2>
+  <div class="top"><h2>طلبك</h2><button class="x" data-close aria-label="إغلاق">×</button></div>
   <div id="lines"></div>
-  <input id="table" placeholder="رقم الترابيزة أو العنوان">
-  <textarea id="note" rows="2" placeholder="ملاحظات (اختياري)"></textarea>
-  <div class="actions">
-    <button id="send">إرسال على واتساب</button>
-    <button class="close" id="close">رجوع</button>
-  </div>
+  <div class="fees" id="fees" hidden><div><span>الطلبات</span><span id="sub"></span></div><div><span>التوصيل</span><span id="fee"></span></div></div>
+  <div class="total"><span>الإجمالي</span><span id="total"></span></div>
+  <form id="form">
+    <input name="client" placeholder="الاسم" autocomplete="name" required>
+    <input name="phone" type="tel" placeholder="رقم الهاتف" autocomplete="tel" required>
+    <select name="type">
+      <option>استلام / Take Away</option>
+      <option>دليفري</option>
+      <option>في المطعم</option>
+    </select>
+    <button type="button" class="pick" id="pick" hidden>📍 اختار مكان التوصيل</button>
+    <p class="warn" id="warn" role="alert" hidden>اختار مكان التوصيل الأول</p>
+    <input name="address" placeholder="العنوان بالتفصيل" hidden>
+    <input name="table" inputmode="numeric" placeholder="رقم الترابيزة" hidden>
+    <textarea name="note" rows="2" placeholder="ملاحظات (مثلًا: الصوص اللي تختاره)"></textarea>
+    <button class="primary" id="send">تأكيد الطلب عبر واتساب</button>
+  </form>
+</dialog>
+
+<dialog id="areas">
+  <div class="top"><h2>مكان التوصيل</h2><button type="button" class="x" data-close aria-label="إغلاق">×</button></div>
+  <input class="search" id="areaSearch" type="search" placeholder="🔍 اكتب اسم بلدك...">
+  <div id="areaList"></div>
 </dialog>
 
 <script>
 // ===== عدّل هنا =====
-const WHATSAPP = "201003612895"; // رقم المطعم بكود الدولة من غير + (مثال: 20XXXXXXXXXX)
+const PHONE = "01143803087"; // رقم زرار الاتصال
+const WHATSAPP = "201143803087"; // رقم استقبال الطلبات بكود الدولة من غير +
 const CURRENCY = "ج.م";
+// الصنف: [الاسم, السعر, الوصف]
+// لو القسم فيه أحجام: السعر قايمة بنفس ترتيب sizes، و null يعني الحجم مش موجود
+const CREPE = ["وسط","كبير","رول"], PIZZA = ["وسط M","كبير L"], SIZE2 = ["صغير","كبير"];
 const MENU = [
-  {cat:"مشويات", items:[
-    ["🍢","كباب وكفتة","نص كيلو مشكل مع عيش وسلطة وطحينة",320],
-    ["🍗","نص فرخة مشوية","متبلة ومشوية على الفحم مع أرز",180],
-    ["🥩","ريش ضاني","ريش متبلة مع خضار مشوي",390]]},
-  {cat:"طواجن", items:[
-    ["🍲","طاجن بامية باللحمة","بامية بلدي ولحمة بتلو في الفرن",190],
-    ["🥘","طاجن ورقة لحمة","لحمة وبصل وفلفل وطماطم",210],
-    ["🍝","طاجن مكرونة بالسجق","مكرونة بالصلصة والموتزاريلا",110]]},
-  {cat:"سندوتشات", items:[
-    ["🥙","شاورما لحمة","عيش سوري وطحينة ومخلل",95],
-    ["🌯","شاورما فراخ","عيش سوري وتومية ومخلل",80],
-    ["🍔","برجر القلعة","لحمة بلدي وجبنة شيدر وصوص خاص",130]]},
-  {cat:"سلطات ومقبلات", items:[
-    ["🥗","سلطة خضرا","خضار طازة بالليمون وزيت الزيتون",35],
-    ["🫓","طحينة","طبق طحينة بالكمون",25],
-    ["🍟","بطاطس","بطاطس محمرة مقرمشة",45]]},
-  {cat:"مشروبات وحلو", items:[
-    ["🥭","عصير مانجو","فريش",55],
-    ["🍋","ليمون بالنعناع","ساقع ومنعش",40],
-    ["🍮","أم علي","سخنة بالمكسرات",70]]}
+  {cat:"قهوة", img:"p2", items:[
+    ["قهوة تركي",25],["قهوة فرنساوي",35],["قهوة بندق",35],["قهوة نيوتيلا",40],["نسكافيه بلاك",30],["نسكافيه حليب",50]]},
+  {cat:"شاي وأعشاب", items:[
+    ["شاي",15],["شاي أخضر",20],["شاي نعناع",20],["نعناع",15],["ينسون",15],["جنزبيل",15],["ليمون ساخن",15]]},
+  {cat:"مشروبات سخنة", items:[
+    ["اسبريسو سنجل",35],["اسبريسو دبل",45],["ميكاتو سنجل",40],["ميكاتو دبل",50],["أمريكان كوفي",45],
+    ["كابتشينو كلاسيك",60],["كابتشينو فليفر",70],["لاتيه كلاسيك",60],["لاتيه فليفر",70],["هوت أوريو",60],["هوت بوريو",60],
+    ["سحلب",45],["سحلب أوريو",60],["حمص الشام",45]]},
+  {cat:"مشروبات ساقعة", items:[
+    ["آيس بوريو قطع",65],["آيس أوريو قطع",65],["آيس كوفي",70],["آيس لاتيه",70],["آيس كراميل",65],["آيس نيوتيلا",70],
+    ["آيس موكا",75],["آيس بيستاشيو",95],["فرابيه نيوتيلا",95],["فرابيه كراميل",95]]},
+  {cat:"عصاير فريش", img:"p3", items:[
+    ["مانجو",60],["جوافة",55],["فراولة",55],["بلح",60],["ليمون فريش",50],["ليمون نعناع",55],["ليمون فرنساوي",65],["بطيخ",60]]},
+  {cat:"ميلك شيك", items:[
+    ["ميلك شيك مانجو",70],["ميلك شيك فراولة",70],["ميلك شيك أوريو",75],["ميلك شيك نيوتيلا",75],["ميلك شيك لوتس",75],
+    ["ميلك شيك كت كات",85],["ميلك شيك سنيكرز",85],["ميلك شيك بيستاشيو",100],["ميلك شيك كيندر",95]]},
+  {cat:"كوكتيل", img:"p4", items:[
+    ["تروبيكانا",75,"مانجو وفراولة وموز"],["هواوي",70,"أناناس وكيوي وآيس كريم"],["كلاسيك",70,"مانجو وفراولة وموز"],
+    ["مانجو بيتش",75,"مانجو وخوخ"],["مانجو كبانا",75,"مانجو وكيوي وآيس كريم"],
+    ["Castle Energy",80,"موز وبلح ومكسرات وآيس كريم"],["Castle King",80,"فراولة ومانجو قطع وزبادي وآيس كريم"],["زبادي فواكه",75]]},
+  {cat:"صودا", items:[
+    ["موهيتو باشون",70],["موهيتو توت أزرق",70],["صن شاين نعناع",60],["صن شاين فراولة",60],["بلو سكاي",65],["بلو باشون",65],["شيري كولا",55],["لمونديز",70]]},
+  {cat:"كريب", img:"p5", sizes:CREPE, items:[
+    ["بانيه",[60,80,120]],["بانيه فريش",[75,95,140]],["جبنة",[55,75,null]],["بطاطس",[50,70,100]],["ستربس",[95,130,165]],
+    ["ستربس فريش",[105,135,170]],["شاورما فراخ",[95,125,170]],["شيش قطع",[105,135,165]],["مكس فراخ",[110,145,190]],
+    ["مكس لحم",[120,175,200]],["سوسيس",[70,100,155]],["سجق شرقي",[70,100,155]]]},
+  {cat:"ميكسات كاسل", sizes:CREPE, items:[
+    ["شيش وستربس",[120,150,190]],
+    ["تشيكن دينر",[null,170,250],"فراي تشيكن وجبنة ريكفورد وسلامي وصوص بافلو تشيز"],
+    ["تشيكن ناشفيل",[null,170,250],"فرايد تشيكن وصدور فراخ مشوية وتركي وسلامي وكيري"],
+    ["مكس هالبينو",[null,170,260],"ستربس وبيكون وتركي وكيري وهالبينو"]]},
+  {cat:"بيتزا كريب", img:"p6", items:[
+    ["بانيه فريش",260],["ستربس",260],["ستربس فريش",270],["شاورما فراخ",250],["شيش قطع",260],["مكس فراخ",260],
+    ["سجق شرقي",250],["دونر كباب",299],["مكس لحم",299],["مكس هالبينو",270]]},
+  {cat:"بيتزا", img:"p7", sizes:PIZZA, items:[
+    ["بيتزا مرجريتا",[110,150]],["بيتزا خضروات",[110,150]],["بيتزا بيبروني",[120,165]],["بيتزا شاورما فراخ",[125,170]],
+    ["بيتزا ستربس",[130,175]],["بيتزا ستربس فريش",[130,175]],["بيتزا شيش",[125,170]],["بيتزا تشيكن رانش",[135,185]],
+    ["بيتزا تشيكن باربيكيو",[135,185]],["بيتزا سجق شرقي",[120,160]],["بيتزا سوسيس",[120,160]],["بيتزا كفتة",[120,170]],
+    ["بيتزا مكس فراخ",[135,180],"فرايد تشيكن وصدور فراخ مشوية وتركي وصوص بافلو تشيز"],
+    ["بيتزا مكس لحم",[135,175]],["بيتزا بافلو تشيز",[140,180]],["بيتزا سوبريم",[135,185]]]},
+  {cat:"برجر سماش", img:"p8", sizes:SIZE2, items:[
+    ["ساندوتش برجر",[115,180]],["ساندوتش برجر كاسل",[130,190]],["ساندوتش برجر بيكون",[140,190]],
+    ["ساندوتش كرانش",[120,180]],["ساندوتش فراي تشيكن",[115,175]],["ساندوتش سوبريم",[130,190]]]},
+  {cat:"باستا", sizes:SIZE2, items:[
+    ["ألفريدو",[110,170]],["نجريسكو",[120,175]],["تشيكن رانش",[120,175]],["مكس تشيز",[105,165]],["تشيكن باربيكيو",[120,175]]]},
+  {cat:"بطاطس", img:"p9", sizes:SIZE2, items:[
+    ["باكت بطاطس",[20,40]],["بطاطس شيدر",[40,70]],
+    ["تشيكن فرايز",[90,130],"بطاطس وستربس وصوص من اختيارك"],
+    ["زنجر فرايز",[90,130],"بطاطس وفراي تشيكن سبايسي وهالبينو وسويت شيلي"]]},
+  {cat:"إضافات", items:[["شيش",35],["ستربس",35],["جبنة",30],["كونو",40]]},
+  {cat:"صوصات", items:[
+    ["رانش",30],["باربيكيو",30],["تكساس",35],["شيدر",30],["شيلي صوص",35],["كاتشب",25],["مايونيز",25],["شطة",25]]},
+  {cat:"وافل", img:"p10", items:[
+    ["نيوتيلا",60],["وايت",65],["موز",75],["لوتس",75],["أوريو",75],["كيندر",85],["مكسات",85],["بيستاشيو",95]]},
+  {cat:"كريب حلو", items:[
+    ["نيوتيلا 2 مثلث",70],["وايت 2 مثلث",75],["موز",75],["لوتس",75],["أوريو",75],["كيندر",85],["مكسات",85],["بيستاشيو",95],["تشينيز",100]]},
+  {cat:"طواجن حلو", items:[
+    ["نيوتيلا",75],["نيوتيلا أوريو",85],["لوتس",80],["كيندر",85],["بيستاشيو",95],["أم علي سادة",50],["أم علي مكسرات",65]]},
+  {cat:"سوسيس رول", items:[["هوهوز",80],["فراولة",85],["لوتس",85],["كيندر",90],["بيستاشيو",100]]},
+  {cat:"ميني بان كيك", items:[["نيوتيلا وسط",50],["نيوتيلا كبير",100],["مكس وسط",75],["مكس كبير",150]]},
+  {cat:"كيك وديزرت", items:[
+    ["مولتن كيك بالآيس كريم",80],["ديسباسيتو",75],["شوكليت كيك",60],["تشيز كيك",60],["تشيز كيك كيندر",70],["تشيز كيك بيستاشيو",80]]}
 ];
+
+// مناطق التوصيل: [المنطقة, تكلفة التوصيل] ، و null يعني السعر يتحدد على واتساب
+const DELIVERY = [
+  ["كفر شلشلمون", 30],["ميت يزيد", 25],["ابو طبل", 30],["شلشلمون", 55],
+  ["الاعراس", 65],["النعامنة", 80],["كفر عمر مصطفى", 65],["كفر شعبان", 70],
+  ["عزبة النقطة", 75],["بنى هلال", 80],["الحوض الطويل", 85],["السرايا", 100],
+  ["ميت جابر", 110],["الحمدية", 55],["السعديين", 70],["عزبة ابو عايش", 90],
+  ["سنهوا", 95],["ميت سهيل", 95],["مشتول السوق", 150],["سنهوت", 60],
+  ["شبرا العنب", 90],["بنى حسين", 90],["كفر شكر", 150],["ظهر شرب", 95],
+  ["المجازر", 100],["الصنافين", 90],["شونة ميت يزيد", 25],["كفر الصعيدى", 40],
+  ["الغنيمي", 35],["كوم حلين", 40],["قمرونة", 60],["العزيزية", 60],
+  ["شبلنجة", 90],["عزبة الجبالى", 20],["كفر فرج", 25],["الخرس", 35],
+  ["كفر بدران", 35],["عزبه رشوان", 20],["كفر الصعايدة", 70],["كفر محمد احمد", 70],
+  ["شيبة قش", 80],["كفر تصفى", 100],["كرديدة", 55],["العجزيزى", 65],
+  ["الولجا", 75],["كفر عبد الله محمد", 45],["شمبارة الميمونة", 120],["كفر الدير", 70],
+  ["كفر الطباخين", 85],["عزبة المراكبية", 25],["ملامس", 35],["كفر عبد الله", 45],
+  ["كفر الشاويش", 70],["القبة", 70],["كفر رجب", 80],["المحمدية", 60],
+  ["كفر ابو الزقازيق", 100],["بنها", 150],["كفر سلامه ابراهيم", 80],["الشقر", 80],
+  ["البقاشين", 80],["كفر عبد الله عزيزه", 90],["تلبانه", 100],["كفر حسن ندي", 40],
+  ["الجديدة", 35],["كفر ميت بشار", 40],["ميت بشار", 60],["المعالى", 70],
+  ["شفيق", 80],["المساعدة", 45],["القراقرة", 60],["الزنكلون", 80],
+  ["الزقازيق", 150],["العقوله", 75],["الترعة المردومة", 25],["كفر العرب", 20],
+  ["كفر بدوى", null],["عزبة الزناتى", 30],["عزبة عوده", 35],["عزبة عاصم", 40],
+  ["الربعماية", 60],["بندف", 70],["كفر الجرايه", 80],["التلين", 60],
+  ["ابو طوالة", 70],["العقدة", 90],["بنى قريش", 100]
+];
+
+// صورة كل قسم (من فولدر img)
+const THUMBS = {"قهوة":"hot","شاي وأعشاب":"tea","مشروبات سخنة":"hot","مشروبات ساقعة":"cold","عصاير فريش":"juice","ميلك شيك":"shake",
+  "كوكتيل":"cocktail","صودا":"soda","كريب":"crepe","ميكسات كاسل":"mix","بيتزا كريب":"pizzacrepe","بيتزا":"pizza","برجر سماش":"burger",
+  "باستا":"pasta","بطاطس":"fries","إضافات":"fries","صوصات":"sauce","وافل":"waffle","كريب حلو":"waffle","طواجن حلو":"waffle",
+  "سوسيس رول":"waffle","ميني بان كيك":"waffle","كيك وديزرت":"waffle"};
+// صورة خاصة لصنف معين: "القسم - الاسم": "img/اسم الملف.jpg"
+const PHOTOS = {
+ "قهوة - قهوة تركي": "img/items/turkish.jpg",
+ "قهوة - قهوة فرنساوي": "img/items/french.jpg",
+ "قهوة - قهوة نيوتيلا": "img/items/nutellacoffee.jpg",
+ "قهوة - نسكافيه بلاك": "img/items/black.jpg",
+ "شاي وأعشاب - شاي": "img/items/tea.jpg",
+ "شاي وأعشاب - شاي أخضر": "img/items/greentea.jpg",
+ "شاي وأعشاب - شاي نعناع": "img/items/minttea.jpg",
+ "شاي وأعشاب - نعناع": "img/items/minttea.jpg",
+ "شاي وأعشاب - ينسون": "img/items/anise.jpg",
+ "شاي وأعشاب - جنزبيل": "img/items/ginger.jpg",
+ "شاي وأعشاب - ليمون ساخن": "img/items/hotlemon.jpg",
+ "مشروبات سخنة - اسبريسو سنجل": "img/items/espresso.jpg",
+ "مشروبات سخنة - اسبريسو دبل": "img/items/espresso.jpg",
+ "مشروبات سخنة - ميكاتو سنجل": "img/items/macchiato.jpg",
+ "مشروبات سخنة - ميكاتو دبل": "img/items/macchiato.jpg",
+ "مشروبات سخنة - أمريكان كوفي": "img/items/americano.jpg",
+ "مشروبات سخنة - كابتشينو كلاسيك": "img/items/cappuccino.jpg",
+ "مشروبات سخنة - كابتشينو فليفر": "img/items/cappuccino.jpg",
+ "مشروبات سخنة - لاتيه كلاسيك": "img/items/latte.jpg",
+ "مشروبات سخنة - لاتيه فليفر": "img/items/latte.jpg",
+ "مشروبات سخنة - هوت أوريو": "img/items/hotoreo.jpg",
+ "مشروبات سخنة - هوت بوريو": "img/items/hotoreo.jpg",
+ "مشروبات سخنة - سحلب": "img/items/sahlab.jpg",
+ "مشروبات سخنة - سحلب أوريو": "img/items/sahlab.jpg",
+ "مشروبات سخنة - حمص الشام": "img/items/hummus.jpg",
+ "مشروبات ساقعة - آيس بوريو قطع": "img/items/icedoreo.jpg",
+ "مشروبات ساقعة - آيس أوريو قطع": "img/items/icedoreo.jpg",
+ "مشروبات ساقعة - آيس كوفي": "img/items/icedcoffee.jpg",
+ "مشروبات ساقعة - آيس لاتيه": "img/items/icedlatte.jpg",
+ "مشروبات ساقعة - آيس كراميل": "img/items/icedcaramel.jpg",
+ "مشروبات ساقعة - آيس نيوتيلا": "img/items/icedchoc.jpg",
+ "مشروبات ساقعة - آيس موكا": "img/items/icedmocha.jpg",
+ "مشروبات ساقعة - آيس بيستاشيو": "img/items/icedpistachio.jpg",
+ "مشروبات ساقعة - فرابيه نيوتيلا": "img/items/frappechoc.jpg",
+ "مشروبات ساقعة - فرابيه كراميل": "img/items/frappecaramel.jpg",
+ "عصاير فريش - مانجو": "img/items/mango.jpg",
+ "عصاير فريش - جوافة": "img/items/guava.jpg",
+ "عصاير فريش - فراولة": "img/items/sunstraw.jpg",
+ "عصاير فريش - بلح": "img/items/datesshake.jpg",
+ "عصاير فريش - ليمون فريش": "img/items/lemon.jpg",
+ "عصاير فريش - ليمون نعناع": "img/items/minmint.jpg",
+ "عصاير فريش - ليمون فرنساوي": "img/items/frlemon.jpg",
+ "عصاير فريش - بطيخ": "img/items/watermelon.jpg",
+ "ميلك شيك - ميلك شيك مانجو": "img/items/shmango.jpg",
+ "ميلك شيك - ميلك شيك فراولة": "img/items/shstraw.jpg",
+ "ميلك شيك - ميلك شيك أوريو": "img/items/shoreo.jpg",
+ "ميلك شيك - ميلك شيك نيوتيلا": "img/items/shchoc.jpg",
+ "ميلك شيك - ميلك شيك لوتس": "img/items/shlotus.jpg",
+ "ميلك شيك - ميلك شيك كت كات": "img/items/shkitkat.jpg",
+ "ميلك شيك - ميلك شيك سنيكرز": "img/items/shsnick.jpg",
+ "ميلك شيك - ميلك شيك بيستاشيو": "img/items/shpist.jpg",
+ "ميلك شيك - ميلك شيك كيندر": "img/items/shkinder.jpg",
+ "كوكتيل - تروبيكانا": "img/items/tropicana.jpg",
+ "كوكتيل - هواوي": "img/items/hawaii.jpg",
+ "كوكتيل - كلاسيك": "img/items/tropicana.jpg",
+ "كوكتيل - مانجو بيتش": "img/items/mangopeach.jpg",
+ "كوكتيل - مانجو كبانا": "img/items/mangokiwi.jpg",
+ "كوكتيل - Castle Energy": "img/items/energy.jpg",
+ "كوكتيل - Castle King": "img/items/king.jpg",
+ "كوكتيل - زبادي فواكه": "img/items/yogurt.jpg",
+ "صودا - موهيتو باشون": "img/items/mojpassion.jpg",
+ "صودا - موهيتو توت أزرق": "img/items/mojblue.jpg",
+ "صودا - صن شاين نعناع": "img/items/sunmint.jpg",
+ "صودا - صن شاين فراولة": "img/items/sunstraw.jpg",
+ "صودا - بلو سكاي": "img/items/bluesky.jpg",
+ "صودا - بلو باشون": "img/items/bluesky.jpg",
+ "صودا - شيري كولا": "img/items/cherrycola.jpg",
+ "صودا - لمونديز": "img/items/lemonsoda.jpg",
+ "بيتزا - بيتزا مرجريتا": "img/items/margherita.jpg",
+ "بيتزا - بيتزا خضروات": "img/items/veggie.jpg",
+ "بيتزا - بيتزا بيبروني": "img/items/pepperoni.jpg",
+ "بيتزا - بيتزا شاورما فراخ": "img/items/chpizza.jpg",
+ "بيتزا - بيتزا ستربس": "img/items/chpizza.jpg",
+ "بيتزا - بيتزا ستربس فريش": "img/items/chpizza.jpg",
+ "بيتزا - بيتزا شيش": "img/items/mixpizza.jpg",
+ "بيتزا - بيتزا تشيكن رانش": "img/items/ranchpizza.jpg",
+ "بيتزا - بيتزا تشيكن باربيكيو": "img/items/bbqpizza.jpg",
+ "بيتزا - بيتزا سجق شرقي": "img/items/sausagepizza.jpg",
+ "بيتزا - بيتزا سوسيس": "img/items/sausagepizza.jpg",
+ "بيتزا - بيتزا كفتة": "img/items/meatpizza.jpg",
+ "بيتزا - بيتزا مكس فراخ": "img/items/mixpizza.jpg",
+ "بيتزا - بيتزا مكس لحم": "img/items/meatpizza.jpg",
+ "بيتزا - بيتزا بافلو تشيز": "img/items/buffpizza.jpg",
+ "بيتزا - بيتزا سوبريم": "img/items/supreme.jpg",
+ "برجر سماش - ساندوتش برجر": "img/items/burger.jpg",
+ "برجر سماش - ساندوتش برجر كاسل": "img/items/double.jpg",
+ "برجر سماش - ساندوتش برجر بيكون": "img/items/bacon.jpg",
+ "برجر سماش - ساندوتش كرانش": "img/items/crispy.jpg",
+ "برجر سماش - ساندوتش فراي تشيكن": "img/items/friedch.jpg",
+ "برجر سماش - ساندوتش سوبريم": "img/items/supburger.jpg",
+ "باستا - ألفريدو": "img/items/alfredo.jpg",
+ "باستا - نجريسكو": "img/items/negresco.jpg",
+ "باستا - تشيكن رانش": "img/items/chpasta.jpg",
+ "باستا - مكس تشيز": "img/items/mac.jpg",
+ "باستا - تشيكن باربيكيو": "img/items/bbqpasta.jpg",
+ "بطاطس - باكت بطاطس": "img/items/fries.jpg",
+ "بطاطس - بطاطس شيدر": "img/items/cheddar.jpg",
+ "بطاطس - زنجر فرايز": "img/items/zinger.jpg",
+ "إضافات - شيش": "img/items/shish.jpg",
+ "إضافات - ستربس": "img/items/strips.jpg",
+ "إضافات - جبنة": "img/items/cheese.jpg",
+ "صوصات - باربيكيو": "img/items/bbqs.jpg",
+ "صوصات - شيدر": "img/items/cheddarsauce.jpg",
+ "صوصات - شيلي صوص": "img/items/sweetchili.jpg",
+ "صوصات - كاتشب": "img/items/ketchup.jpg",
+ "صوصات - مايونيز": "img/items/mayo.jpg",
+ "وافل - نيوتيلا": "img/items/wchoc.jpg",
+ "وافل - وايت": "img/items/wwhite.jpg",
+ "وافل - موز": "img/items/wbanana.jpg",
+ "وافل - لوتس": "img/items/wlotus.jpg",
+ "وافل - أوريو": "img/items/woreo.jpg",
+ "وافل - كيندر": "img/items/wkinder.jpg",
+ "كريب حلو - نيوتيلا 2 مثلث": "img/items/cchoc.jpg",
+ "كريب حلو - وايت 2 مثلث": "img/items/cwhite.jpg",
+ "كريب حلو - موز": "img/items/cbanana.jpg",
+ "طواجن حلو - نيوتيلا": "img/items/tagenchoc.jpg",
+ "سوسيس رول - هوهوز": "img/items/roll.jpg",
+ "سوسيس رول - فراولة": "img/items/cstraw.jpg",
+ "ميني بان كيك - نيوتيلا وسط": "img/items/pancakes.jpg",
+ "ميني بان كيك - نيوتيلا كبير": "img/items/pancakes.jpg",
+ "ميني بان كيك - مكس وسط": "img/items/pancakemix.jpg",
+ "ميني بان كيك - مكس كبير": "img/items/pancakemix.jpg",
+ "كيك وديزرت - مولتن كيك بالآيس كريم": "img/items/molten.jpg",
+ "كيك وديزرت - ديسباسيتو": "img/items/despacito.jpg",
+ "كيك وديزرت - شوكليت كيك": "img/items/choccake.jpg",
+ "كيك وديزرت - تشيز كيك": "img/items/cheesecake.jpg",
+ "كيك وديزرت - تشيز كيك كيندر": "img/items/cheesechoc.jpg",
+ "كيك وديزرت - تشيز كيك بيستاشيو": "img/items/cheesepist.jpg"
+};
+// الأقسام اللي بيظهر فيها اختيار الإضافات والصوصات
+const WITH_EXTRAS = ["كريب","ميكسات كاسل","بيتزا كريب","بيتزا","برجر سماش","باستا"];
+const WITH_SAUCES = [...WITH_EXTRAS, "بطاطس"];
 // ====================
 
 const $ = id => document.getElementById(id);
-const all = MENU.flatMap(c => c.items);
-const qty = all.map(() => 0);
-let n = 0;
+const money = n => `${n} ${CURRENCY}`;
+const products = [];
+const cart = [];
 
+$("links").innerHTML = `<a href="tel:${PHONE}">📞 اتصال</a><a href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">💬 واتساب</a>`;
 $("nav").innerHTML = MENU.map((c,i) => `<a href="#c${i}">${c.cat}</a>`).join("");
-$("menu").innerHTML = MENU.map((c,i) => `<section id="c${i}"><h2>${c.cat}</h2>${c.items.map(([pic,name,desc,price]) => {
-  const id = n++;
-  return `<div class="item" data-name="${name} ${desc}">
-    <div class="pic">${pic}</div>
-    <div class="info"><h3>${name}</h3><p>${desc}</p><div class="price">${price} ${CURRENCY}</div></div>
-    <div class="qty" data-id="${id}">
-      <button class="minus" data-d="-1" aria-label="نقص ${name}" hidden>−</button><span hidden></span>
-      <button data-d="1" aria-label="ضيف ${name}">+</button>
-    </div></div>`;
+$("menu").innerHTML = MENU.map((c,i) => `<section id="c${i}"><h2>${c.cat}</h2>${c.items.map(([name,price,desc]) => {
+  const variants = (c.sizes ? price : [price]).map((p,s) => ({size:c.sizes ? c.sizes[s] : "", price:p})).filter(v => v.price !== null);
+  const id = products.push({cat:c.cat, name, desc:desc || "", variants}) - 1;
+  const photo = PHOTOS[`${c.cat} - ${name}`] || `img/t-${THUMBS[c.cat]}.jpg`;
+  return `<article class="card" data-id="${id}" data-text="${c.cat} ${name} ${desc || ""}">
+    <div class="photo"><img src="${photo}" alt="" loading="lazy"><button class="order" aria-label="اطلب ${c.cat} ${name}">＋ اضغط للطلب</button></div>
+    <div class="info"><h3><bdi>${name}</bdi></h3>${desc ? `<p class="desc">${desc}</p>` : ""}
+      <div class="prices">${variants.map(v => `<div class="box${v.size ? "" : " solo"}">${v.size ? `<span>${v.size}</span>` : ""}<b>${money(v.price)}</b></div>`).join("")}</div>
+    </div></article>`;
 }).join("")}</section>`).join("");
 
-const picked = () => all.map((it,i) => ({name:it[1], price:it[3], q:qty[i]})).filter(x => x.q);
-const total = () => picked().reduce((s,x) => s + x.q * x.price, 0);
+// ----- نافذة الصنف -----
+let current, qty = 1;
+const listOf = cat => MENU.find(c => c.cat === cat).items;
+const group = (title, rows) => `<div class="group"><h4>${title}</h4>${rows}</div>`;
+const choice = (type, name, value, label, price) =>
+  `<label class="choice"><input type="${type}" name="${name}" value="${value}" data-price="${price}" data-label="${label}"><span>${label}</span><b>${money(price)}</b></label>`;
 
-function refresh(){
-  document.querySelectorAll(".qty").forEach(el => {
-    const q = qty[el.dataset.id];
-    el.querySelector("span").textContent = q;
-    el.querySelector("span").hidden = el.querySelector(".minus").hidden = !q;
-  });
-  const count = qty.reduce((a,b) => a + b, 0);
-  $("cartBtn").hidden = !count;
-  $("cartBtn").textContent = `عرض الطلب (${count}) — ${total()} ${CURRENCY}`;
+function openItem(id){
+  current = products[id]; qty = 1;
+  $("iName").textContent = current.name;
+  $("iDesc").textContent = current.desc;
+  let html = "";
+  if(current.variants.length > 1 || current.variants[0].size)
+    html += group("اختار الحجم", current.variants.map((v,i) => choice("radio","size",i,v.size,v.price)).join(""));
+  if(WITH_EXTRAS.includes(current.cat))
+    html += group("إضافات", listOf("إضافات").map(([n,p],i) => choice("checkbox","extra",i,n,p)).join(""));
+  if(WITH_SAUCES.includes(current.cat))
+    html += group("صوصات", listOf("صوصات").map(([n,p],i) => choice("checkbox","sauce",i,`صوص ${n.replace(" صوص","")}`,p)).join(""));
+  $("iBody").innerHTML = html;
+  const first = $("iBody").querySelector("input[type=radio]");
+  if(first) first.checked = true;
+  updateItem();
+  show($("item"));
+  $("item").scrollTop = 0;
 }
-
-$("menu").addEventListener("click", e => {
-  const b = e.target.closest("button");
-  if(!b) return;
-  const id = b.parentElement.dataset.id;
-  qty[id] = Math.max(0, qty[id] + Number(b.dataset.d));
+function selection(){
+  const size = $("iBody").querySelector("input[name=size]:checked");
+  const variant = current.variants[size ? size.value : 0];
+  const extras = [...$("iBody").querySelectorAll("input[type=checkbox]:checked")].map(x => ({name:x.dataset.label, price:+x.dataset.price}));
+  return {cat:current.cat, name:current.name, size:variant.size, extras, unit:variant.price + extras.reduce((s,x) => s + x.price, 0), q:qty};
+}
+function updateItem(){
+  const s = selection();
+  $("iQty").textContent = qty;
+  $("add").textContent = `أضف للطلب — ${money(s.unit * s.q)}`;
+}
+$("iBody").addEventListener("change", updateItem);
+$("item").addEventListener("click", e => {
+  const b = e.target.closest("[data-q]");
+  if(b){ qty = Math.max(1, qty + Number(b.dataset.q)); updateItem(); }
+});
+let toastTimer;
+$("add").onclick = () => {
+  const s = selection();
+  s.key = [s.cat, s.name, s.size, ...s.extras.map(x => x.name)].join("|");
+  const same = cart.find(x => x.key === s.key);
+  if(same) same.q += s.q; else cart.push(s);
+  $("item").close();
   refresh();
+  $("toast").hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $("toast").hidden = true, 1800);
+};
+$("menu").addEventListener("click", e => {
+  const card = e.target.closest(".card");
+  if(card) openItem(card.dataset.id);
 });
 
-// بحث مع تجاهل اختلاف الهمزات والتاء المربوطة
-const norm = s => s.replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").trim();
+// ----- السلة -----
+const total = () => cart.reduce((s,x) => s + x.unit * x.q, 0);
+function refresh(){
+  const count = cart.reduce((s,x) => s + x.q, 0);
+  $("fab").hidden = !count;
+  $("fab").innerHTML = `<span>🛒 عرض الطلب (${count})</span><span>${money(total())}</span>`;
+  $("lines").innerHTML = cart.map((x,i) => `<div class="line">
+    <div class="head"><span>${x.name}</span><b>${money(x.unit * x.q)}</b></div>
+    <small>القسم: ${x.cat}${x.size ? ` · الحجم: ${x.size}` : ""}</small>
+    ${x.extras.length ? `<small>+ ${x.extras.map(e => e.name).join("، ")}</small>` : ""}
+    <div class="foot"><div class="step"><button data-i="${i}" data-d="1" aria-label="زود">+</button><output>${x.q}</output><button data-i="${i}" data-d="-1" aria-label="نقص">−</button></div>
+    <button class="del" data-i="${i}" data-d="0">حذف</button></div></div>`).join("");
+  updateTotals();
+  if(!count && $("cart").open) $("cart").close();
+}
+$("lines").addEventListener("click", e => {
+  const b = e.target.closest("[data-i]");
+  if(!b) return;
+  const x = cart[b.dataset.i], d = Number(b.dataset.d);
+  x.q = d ? x.q + d : 0;
+  if(x.q < 1) cart.splice(b.dataset.i, 1);
+  refresh();
+});
+$("fab").onclick = () => { show($("cart")); $("cart").scrollTop = 0; };
+
+const form = $("form");
+let area = null; // المنطقة المختارة
+const isDelivery = () => form.elements.type.value === "دليفري";
+const feeText = fee => fee === null ? "يتحدد على واتساب" : money(fee);
+const fee = () => isDelivery() && area ? area[1] : null;
+function updateTotals(){
+  $("fees").hidden = !(isDelivery() && area);
+  $("sub").textContent = money(total());
+  $("fee").textContent = area ? feeText(area[1]) : "";
+  $("total").textContent = money(total() + (fee() || 0)) + (isDelivery() && area && area[1] === null ? " + التوصيل" : "");
+}
+const OTHER = ["منطقة تانية", null];
+const places = [...DELIVERY].sort((a,b) => a[0].localeCompare(b[0], "ar")).concat([OTHER]);
+function listAreas(){
+  const q = norm($("areaSearch").value);
+  $("areaList").innerHTML = places.map((p,i) => p !== OTHER && !norm(p[0]).includes(q) ? "" :
+    `<button type="button" class="area${p === area ? " on" : ""}" data-a="${i}"><span>${p[0]}</span><b>${feeText(p[1])}</b></button>`).join("");
+}
+$("pick").onclick = () => { $("areaSearch").value = ""; listAreas(); show($("areas")); $("areas").scrollTop = 0; };
+$("areaSearch").addEventListener("input", listAreas);
+$("areaList").addEventListener("click", e => {
+  const b = e.target.closest("[data-a]");
+  if(!b) return;
+  area = places[b.dataset.a];
+  $("pick").innerHTML = `<span>📍 ${area[0]}</span><b>${feeText(area[1])}</b>`;
+  $("warn").hidden = true;
+  $("areas").close();
+  updateTotals();
+});
+form.elements.type.onchange = () => {
+  const t = form.elements.type.value;
+  for(const [field, when] of [["address","دليفري"],["table","في المطعم"]]){
+    const el = form.elements[field];
+    el.hidden = t !== when; el.required = t === when;
+  }
+  $("pick").hidden = !isDelivery();
+  $("warn").hidden = true;
+  updateTotals();
+  // رقم الهاتف مش لازم للي قاعد في المطعم
+  form.elements.phone.required = t !== "في المطعم";
+};
+form.onsubmit = e => {
+  e.preventDefault();
+  if(isDelivery() && !area){
+    $("warn").hidden = false;
+    $("pick").scrollIntoView({block:"center"});
+    return;
+  }
+  const f = form.elements;
+  const msg = ["طلب جديد - Castle",
+    ...cart.map(x => `• ${x.q} × ${x.cat} - ${x.name}${x.size ? ` (${x.size})` : ""}${x.extras.length ? ` + ${x.extras.map(e => e.name).join("، ")}` : ""} = ${money(x.unit * x.q)}`),
+    isDelivery() && `الطلبات: ${money(total())}`,
+    isDelivery() && `التوصيل (${area[0]}): ${feeText(area[1])}`,
+    `الإجمالي: ${$("total").textContent}`, "",
+    `الاسم: ${f.client.value}`,
+    f.phone.value && `الهاتف: ${f.phone.value}`,
+    `نوع الطلب: ${f.type.value}`,
+    !f.address.hidden && `العنوان: ${f.address.value}`,
+    !f.table.hidden && `ترابيزة: ${f.table.value}`,
+    f.note.value && `ملاحظات: ${f.note.value}`].filter(x => x !== false && x !== undefined && x !== null).filter((x,i,a) => x || a[i-1]).join("\n");
+  open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+};
+
+// ----- النوافذ -----
+function show(d){ d.showModal(); document.body.classList.add("lock"); }
+document.querySelectorAll("dialog").forEach(d => {
+  d.addEventListener("close", () => document.body.classList.toggle("lock", !!document.querySelector("dialog[open]")));
+  d.addEventListener("click", e => { if(e.target.closest("[data-close]")) d.close(); });
+  // الضغط برة النافذة يقفلها
+  d.addEventListener("pointerdown", e => { if(e.target === d && e.clientY < d.getBoundingClientRect().top) d.close(); });
+});
+
+// ----- البحث (بيتجاهل اختلاف الهمزات والتاء المربوطة) -----
+const norm = s => s.toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").trim();
 $("search").addEventListener("input", e => {
-  const t = norm(e.target.value);
+  const words = norm(e.target.value).split(/\s+/);
   let found = 0;
-  document.querySelectorAll("section").forEach(sec => {
+  document.querySelectorAll("section").forEach((sec,i) => {
     let shown = 0;
-    sec.querySelectorAll(".item").forEach(it => {
-      it.hidden = !norm(it.dataset.name).includes(t);
-      if(!it.hidden) shown++;
+    sec.querySelectorAll(".card").forEach(card => {
+      const text = norm(card.dataset.text);
+      card.hidden = !words.every(w => text.includes(w));
+      if(!card.hidden) shown++;
     });
-    sec.hidden = !shown;
+    sec.hidden = links[i].hidden = !shown;
     found += shown;
   });
   $("empty").hidden = !!found;
 });
 
-// تمييز القسم الحالي
-const links = [...$("nav").children];
+// ----- شريط الأقسام -----
+const nav = $("nav"), links = [...nav.children];
+document.querySelectorAll(".arrow").forEach(b => b.onclick = () => nav.scrollBy({left: b.dataset.s * 180, behavior:"smooth"}));
+let last = -1;
 function spy(){
   let cur = 0;
-  document.querySelectorAll("section").forEach((s,i) => { if(s.getBoundingClientRect().top <= 150) cur = i; });
+  document.querySelectorAll("section").forEach((s,i) => { if(!s.hidden && s.getBoundingClientRect().top <= 100) cur = i; });
   if(innerHeight + scrollY >= document.body.scrollHeight - 4) cur = MENU.length - 1;
+  if(cur === last) return;
+  last = cur;
   links.forEach((a,i) => a.classList.toggle("on", i === cur));
-  const a = links[cur], nav = $("nav");
-  const off = a.getBoundingClientRect(), box = nav.getBoundingClientRect();
-  if(off.left < box.left || off.right > box.right) nav.scrollBy({left: off.left - box.left - (box.width - off.width)/2});
+  const a = links[cur].getBoundingClientRect(), box = nav.getBoundingClientRect();
+  if(a.left < box.left || a.right > box.right) nav.scrollBy({left: a.left - box.left - (box.width - a.width)/2});
 }
 addEventListener("scroll", spy, {passive:true});
-
-$("cartBtn").onclick = () => {
-  $("lines").innerHTML = picked().map(x => `<div class="row"><span>${x.q} × ${x.name}</span><span>${x.q * x.price} ${CURRENCY}</span></div>`).join("")
-    + `<div class="row total"><span>الإجمالي</span><span>${total()} ${CURRENCY}</span></div>`;
-  $("cart").showModal();
-};
-$("close").onclick = () => $("cart").close();
-$("send").onclick = () => {
-  const msg = ["طلب جديد - مطعم القلعة", ...picked().map(x => `• ${x.q} × ${x.name} = ${x.q * x.price} ${CURRENCY}`),
-    `الإجمالي: ${total()} ${CURRENCY}`,
-    $("table").value && `الترابيزة/العنوان: ${$("table").value}`,
-    $("note").value && `ملاحظات: ${$("note").value}`].filter(Boolean).join("\n");
-  open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
-};
 spy();
 </script>
 </body>
